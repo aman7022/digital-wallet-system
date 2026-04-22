@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wallet-backend
+  namespace: wallet
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wallet-backend
+  template:
+    metadata:
+      labels:
+        app: wallet-backend
+    spec:
+      containers:
+        - name: backend
+          image: aman585/wallet-backend:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MONGO_URI
+              value: "mongodb://mongo:27017/digital-wallet"
+            - name: RUNNING_IN_DOCKER
+              value: "true"

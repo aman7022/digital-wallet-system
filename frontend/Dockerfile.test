@@ -1,0 +1,13 @@
+FROM node:18 AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm cache clean --force
+RUN npm install --verbose
+
+COPY . .
+ENV CI=false
+RUN npm run build
+RUN ls -la
+RUN ls -la build || echo "no build folder"
